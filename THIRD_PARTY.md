@@ -13,7 +13,7 @@ It verifies their content hashes and preserves all selected license files.
 | Paul Bakaus / Impeccable | https://github.com/pbakaus/impeccable | `LICENSE` — Apache-2.0 |
 | Emil Kowalski / skills | https://github.com/emilkowalski/skills | `LICENSE` — MIT |
 | Google Labs / DESIGN.md | https://github.com/google-labs-code/design.md | `LICENSE` — Apache-2.0 |
-| VoltAgent / Awesome Design MD | https://github.com/VoltAgent/awesome-design-md | `LICENSE` — MIT |
+| VoltAgent / Awesome Design MD | https://github.com/VoltAgent/awesome-design-md | Root `LICENSE` — MIT. Individual references may specify [additional terms](https://getdesign.md/license). |
 
 The Emil lock uses the original `emilkowalski/skill.git` URL, which redirects to
 `emilkowalski/skills`. The exact pinned content is verified either way.

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('installer', ROOT / 'install.py')
@@ -54,6 +55,46 @@ class InstallerTests(unittest.TestCase):
             self.run_install()
         self.assertEqual((path / 'SKILL.md').read_text(), 'My existing skill')
         self.assertFalse((self.target / '.design-workflow/library').exists())
+
+    def test_upgrade_replaces_known_router_and_keeps_previous_files(self):
+        skill = self.run_install()
+        old_original = self.target / '.design-workflow/library/demo' / self.entry['commit']
+        (skill / 'SKILL.md').write_text('Previous published router\n')
+        old_digest = installer.lib.digest(skill)
+        next_release = self.cache / 'demo' / ('b' * 40)
+        installer.clean_copy(self.release, next_release)
+        self.entry.update(commit=next_release.name, tree_sha256=installer.lib.digest(next_release))
+
+        with patch.object(installer, 'PREVIOUS_ROUTER_SHA256', old_digest):
+            self.run_install()
+            self.run_install()
+
+        backups = list((self.target / '.design-workflow/router-backups').glob('*/router'))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(installer.lib.digest(backups[0]), old_digest)
+        self.assertEqual((skill / 'SKILL.md').read_bytes(),
+                         (installer.SOURCE_SKILL / 'SKILL.md').read_bytes())
+        self.assertTrue(old_original.is_dir())
+        installer.lib.verify(old_original.with_name(next_release.name), self.entry)
+
+    def test_failed_upgrade_keeps_previous_router_and_can_retry(self):
+        skill = self.run_install()
+        (skill / 'SKILL.md').write_text('Previous published router\n')
+        old_digest = installer.lib.digest(skill)
+        real_rename = Path.rename
+
+        def fail_switch(path, destination):
+            if destination == skill and path.name == 'design':
+                raise OSError('simulated switch failure')
+            return real_rename(path, destination)
+
+        with patch.object(installer, 'PREVIOUS_ROUTER_SHA256', old_digest):
+            with patch.object(Path, 'rename', fail_switch):
+                with self.assertRaisesRegex(OSError, 'simulated switch failure'):
+                    self.run_install()
+            self.assertEqual(installer.lib.digest(skill), old_digest)
+            self.run_install()
+        self.assertNotEqual(installer.lib.digest(skill), old_digest)
 
     def test_bad_cache_never_exposes_router(self):
         (self.release / 'SKILL.md').write_text('Changed upstream bytes')

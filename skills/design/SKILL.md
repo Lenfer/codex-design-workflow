@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Visual design and UI workflow: Penpot concepts, design systems and assets, implementation and verification. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams."
+description: "Design interfaces in Penpot from business requirements or change requests. Covers UX, wireframes, UI kits, screen assembly, data stress tests and handoff. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams."
 ---
 
 # Design
@@ -23,13 +23,26 @@ is independent and excluded from this library.
    installs updates. Review and test lock-file changes between stages.
 4. Briefly identify the stage and material choices to the user. Reuse known answers.
 
+## UI workflow
+
+Read the [UI process](references/ui-flow.md) before the first substantive UI
+response. Start with the brief and reference sources when those decisions are
+open. Keep business rules, UX behavior, visual system and screen specification
+separate. Agree on the wireframe before choosing a palette for a new direction.
+Assemble screens from UI kit instances. External generators are optional.
+
+Run the [data stress test](references/ui-flow.md#data-stress-test) at every target
+size before screen handoff. Compare against the ordinary control and retest
+fixes. A design or preparation request alone does not authorize implementation.
+
 ## Workflow
 
 | Stage | Main environment | Handoff |
 | --- | --- | --- |
 | Concept | Penpot | Composition, visual direction, images, references and motion character |
 | Design system | Penpot | Tokens, original assets, reusable components, states, pages, responsive rules and motion specification |
-| Implementation | Project code | System-based components, correct assets, behavior and working motion |
+| Screen verification and handoff | Penpot | Tested states, sizes, control, limitations and links |
+| Authorized implementation | Project code | System-based components, correct assets, behavior and working motion |
 | Verification | Native renderer; BrowserOS Neo for web | Comparison with the current reference, real scenarios, saved artifacts and remaining limits |
 
 Read [stages](references/stages.md) for the current handoff, and

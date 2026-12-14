@@ -14,7 +14,7 @@
     "kind": "skill",
     "dependencies": [],
     "limitations": [],
-    "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "tree_sha256": "a9332a94997414e708fdf787432a1ea7cb3c3a5542ac34ce4cbd33911c048f2d",
     "license": "Apache-2.0"
   },
@@ -38,10 +38,10 @@
       "optional ffmpeg; browser checks adapted to Neo"
     ],
     "limitations": [
-      "Original headless check/perf/shoot scripts are NOT approved for execution. Neo checks do not claim detector equivalence."
+      "Use the isolated palette and typography dealer. The upstream finish gate, hooks and headless browser checks are outside this workflow."
     ],
-    "commit": "9b4bf937a1f69348126959c15d2f99a73e65699b",
-    "tree_sha256": "75ebb9aad0029eafad9961711e7510ef448cc3a0297e02b7de1d67a2965f9fdb",
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "tree_sha256": "b5bda86c983a392e0905a2a4f1a630488a40e3c7eca97c55f2c9298281c983ca",
     "license": "MIT"
   },
   "uiux": {
@@ -63,8 +63,8 @@
       "Python 3 standard library"
     ],
     "limitations": [],
-    "commit": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb",
-    "tree_sha256": "fc9df51f26f89923563709d4fd8f4425b3eaee3ba79f0d393b0858e0767f29dc",
+    "commit": "e052565b23a83402a4653a86af27c4f9632dd8b1",
+    "tree_sha256": "71db654a8a648f596ea3e58e62ec503448be1b3b1ac4f35ab9bfb69284697fa8",
     "license": "MIT"
   },
   "impeccable": {
@@ -88,8 +88,8 @@
     "limitations": [
       "No installer hooks, live/Apply, rendered detector or automatic subagents."
     ],
-    "commit": "c3bb418ee38ee49a6b999b7752c1368f3123a2bd",
-    "tree_sha256": "5fe1028d6cc938415844fff9525999f260606f01ec8e21966e81c0405455122f",
+    "commit": "9196bd73e0dd7c6b949ace432922ed1fbc1236e8",
+    "tree_sha256": "06f4153dfc35f79667ac77534c7f2253bf902e4f3438e31e7da5a56982b8df5f",
     "license": "Apache-2.0"
   },
   "emil": {
@@ -105,12 +105,16 @@
       "skills/animation-performance/SKILL.md",
       "skills/animation-vocabulary/SKILL.md",
       "skills/apple-design/SKILL.md",
+      "skills/ask-emil/SKILL.md",
       "skills/ask-sonner/SKILL.md",
       "skills/break-ui/SKILL.md",
       "skills/choreograph/SKILL.md",
       "skills/emil-design-eng/SKILL.md",
       "skills/find-animation-opportunities/SKILL.md",
+      "skills/fix-layout-shift/SKILL.md",
+      "skills/gestures/SKILL.md",
       "skills/improve-animations/SKILL.md",
+      "skills/learn-taste/SKILL.md",
       "skills/mobile-native/SKILL.md",
       "skills/pick-ui-library/SKILL.md",
       "skills/prototype/SKILL.md",
@@ -125,8 +129,8 @@
     "kind": "skill-family",
     "dependencies": [],
     "limitations": [],
-    "commit": "c8a79627b59d72d764d6ab6f2c87c09a48169833",
-    "tree_sha256": "a4154970ecd056fe6581867e6cff9196e7757eb82677dd3a9c9427b122b9fd76",
+    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "tree_sha256": "a80cb7b0ad9f9f2a33e52fbdeffaa89a49307ba19fda33f73ebf0c8d8b75d073",
     "license": "MIT"
   },
   "design-md": {
@@ -149,8 +153,8 @@
       "Specification only; optional npm CLI must be installed separately"
     ],
     "limitations": [],
-    "commit": "1ed38aa9dd4451b9039f9aeb9ed1d2579edafddf",
-    "tree_sha256": "3878f4295be52697aa5e06a4c8d55596df7a4d4e0513e576e38ec8fa1f7fc6ea",
+    "commit": "a99ad1464276ee11fdf0ee875db579304eeed0e5",
+    "tree_sha256": "e25b69f8208f466e7217f0fceb5cede576a2fc5a6a4b58ec4f22719f63b4e8e1",
     "license": "Apache-2.0"
   },
   "awesome": {
@@ -169,9 +173,11 @@
     "role": "Optional external design references",
     "kind": "references",
     "dependencies": [],
-    "limitations": [],
-    "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
-    "tree_sha256": "c55498149596e30870fe4200d9aa8da547cdfeb693dc479b26e03a02df211472",
+    "limitations": [
+      "Check individual references for additional terms and preserve their attribution."
+    ],
+    "commit": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+    "tree_sha256": "87e43a4f54dd4fb5c16f2f110cab9c9e5a541b5011c7a3fcd5d08aeb1d17d8f0",
     "license": "MIT"
   }
 }

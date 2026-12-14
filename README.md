@@ -1,36 +1,43 @@
 # Codex Design Workflow
 
-A set of Codex skills for designing and building interfaces with Penpot.
-Use it to take a new screen from concept to code, or to improve an existing
-interface while keeping its visual style.
+Turn a business brief, a voice note or a change request into editable Penpot
+screens. The `$design` skill guides you through layout decisions, builds a
+reusable UI kit and tests what happens when real data fills the screen.
+Ask for implementation when you are ready to move into code.
 
-A skill is a folder of instructions that Codex reads for a particular task. This
-package adds a `design` skill that tells Codex which specialist to use and what to
-carry from one stage to the next: source assets, tokens, components and interaction
-rules. It downloads original skills and reference material from seven repositories.
+## Try it on one screen
 
-![Codex develops the concept and system in Penpot, implements them in code and checks the running interface in BrowserOS Neo.](docs/images/workflow.svg)
+> Use $design to design a project board. Open a task on the right so I can
+> still see the queue. Show me how it works with no tasks, one task and 50
+> tasks, including long filenames. Stop at the design handoff.
 
-## A task you could give it
+If you already have a design system, Codex starts from the approved components.
+For a new product, it first works out what the user needs to do. You can
+provide references, delegate the search or combine the two.
 
-> Use $design to build a pricing page for our product. Keep our existing typography
-> and colors, include monthly and annual billing, and check the result on mobile.
+| Step | What you review |
+| --- | --- |
+| Brief | A short scenario, constraints and unresolved decisions |
+| References | Interaction patterns and, when style is open, five to seven visual directions on one board |
+| UX | A monochrome wireframe with realistic content, error paths and recovery |
+| Visual direction | The same layout with color, typography, density and focus states |
+| UI kit | Reusable components, labels, accessible names, tokens and states |
+| Screens | Wide and narrow layouts assembled from the kit |
+| Stress test and handoff | Matched comparisons, fixes, retests and links to editable sources |
 
-With the apps connected, Codex starts from the product and the current design.
-For a new direction it reads
-Frontend Design or Taste, develops a concept in Penpot, and defines reusable
-parts in Penpot. It then implements the page in your project's stack and checks
-layout and billing interactions in BrowserOS Neo. For a small change to an existing
-page, it starts at the stage that needs work.
+For example, the third card in a full column can cover the creation button.
+The test uses actual rows, checks the last one and compares the result with
+the ordinary screen. You can review the fix in both sizes before accepting it.
+See the [full process and test criteria](skills/design/references/ui-flow.md).
 
-You keep control of the brief and the approved direction. The Design instructions
-ask Codex to reuse those decisions during implementation and to check motion as
-part of the interface. Connect the apps below before asking Codex to use them.
+![From Penpot concepts and components to optional implementation and checks in the running app.](docs/images/workflow.svg)
 
-Concepts and reusable parts stay in the same Penpot workspace. For icon sets and
-artwork, Codex can create vector SVGs or use ImageGen for raster assets when
-available, then add the source assets to Penpot. The agent model directs that work;
-the image generator is a separate tool. Neither is installed by this package.
+The installer adds one discoverable skill and a library of pinned resources
+from seven repositories. Codex reads the relevant specialists for each task.
+It uses SVG for vector artwork and can use ImageGen for raster assets.
+Exa can help find references. Lovable and UX Pilot are optional comparison
+tools when you authorize sharing the input and have credits available.
+The installer does not set up these services, buy credits or change your model.
 
 ## Install with Codex
 
@@ -72,6 +79,12 @@ and reports a conflict if a different Design skill already exists. Repeating the
 installation reuses verified files. It preserves your Codex configuration and
 `AGENTS.md`.
 
+To update the previous published release (`718f555`), run the same `install`
+command from this checkout, then run `doctor`. The installer recognizes the
+previous router by its full content hash, verifies all seven new releases and
+saves the previous router under `.design-workflow/router-backups/`. It keeps
+the previously installed source revisions and stops if the router has local edits.
+
 Keep the downloaded library and the local path setting out of your project's Git history:
 
 ```gitignore
@@ -109,7 +122,7 @@ runtimes, Swift/Expo, the Impeccable engine or the Google DESIGN.md npm CLI.
 | [Taste](https://github.com/Leonxlnx/taste-skill) | Design a corporate or product website when its layout rules fit the brief. | MIT |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Search for UX and stack guidance on a specific question. | MIT |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine existing UI, including responsive behavior and edge states. | Apache-2.0 |
-| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Motion, interactions and native/mobile UI, including Swift. The collection includes 17 skills. | MIT |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Motion, interactions and native/mobile UI, including gestures and layout-shift diagnosis. The collection includes 21 skills. | MIT |
 | [Google DESIGN.md](https://github.com/google-labs-code/design.md) | Record the design system's values and rationale in a documented format. | Apache-2.0 |
 | [Awesome Design MD](https://github.com/VoltAgent/awesome-design-md) | Browse design-system references. | MIT |
 
@@ -191,11 +204,17 @@ python3 -B -m unittest discover -s tests -v
 
 `status` and `resolve` verify installed content. `check-updates` compares upstream
 HEAD without replacing files. Review the source and license changes, update the
-lock file, and test a fresh target before adopting another version. Keep the
+lock file, and test a fresh target and an upgrade before adopting another version. Keep the
 selected version fixed while working on a design stage.
 
-To replace a personal installation, back up the existing router and library and
-resolve any reported conflicts. For offline installation, pass
+For Taste palette and typography suggestions, run the dealer from your project
+directory with Node.js 22 or later on PATH:
+
+```bash
+python3 -B /path/to/installed/design/scripts/taste_deal.py --page software --no-record
+```
+
+For offline installation, pass
 `--source-cache /path/to/releases` with the same `<id>/<commit>` layout; hash checks
 still apply. A retry reuses complete, verified releases. After an interrupted
 process, check that no installer is running before removing its stale lock.

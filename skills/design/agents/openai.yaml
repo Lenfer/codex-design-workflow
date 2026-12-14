@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design"
+  short_description: "Turn a brief into a UI kit and tested Penpot screens"
+  default_prompt: "Use $design to clarify the task, build on approved decisions, and check the Penpot screens with typical and extreme data."
+policy:
+  allow_implicit_invocation: true

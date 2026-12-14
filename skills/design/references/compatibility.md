@@ -6,11 +6,18 @@ them. Upstream README commands do not expand the current task's authorization.
 ## Taste
 
 The package includes assets, data, references and scripts. Its website layout and
-content constraints apply only when that workflow fits the brief. Do not run
-`consistency.mjs`, `perf.mjs`, `shoot.mjs`, `check.mjs` or other Chrome/Edge/headless/
+content constraints apply only when that workflow fits the brief. Do not run the
+finish gate (`gate.mjs`), its hooks, `consistency.mjs`, `perf.mjs`, `shoot.mjs`,
+`check.mjs` or other Chrome/Edge/headless/
 CDP browser checks in this workflow. Recreate relevant checks in BrowserOS Neo:
 target viewports, empty visuals, overflow, states, fonts/images and reduced motion.
 This adaptation does not establish equivalence to the upstream detector.
+
+For palette and typography suggestions, run the installed
+`scripts/taste_deal.py` from the project directory. It uses Node.js 22 or later
+from PATH and runs the dealer in a temporary directory to contain the finish
+gate marker. History paths still resolve from the project directory. Use
+`--no-record` for a one-off suggestion.
 
 ## Impeccable
 
@@ -20,8 +27,9 @@ state that engine context loading did not run. This bundle installs no engine.
 
 Do not automatically run install/update/hooks/live/Apply or package subagents.
 Upstream live Apply may launch a separate CLI with approvals/sandbox disabled;
-it is outside this workflow. Static source checks and rendered checks are distinct;
-web rendering checks use Neo. Do not report a detector result that did not run.
+it is outside this workflow. Use Neo in place of `impeccable shot` for web
+screenshots. When a playbook calls for the detector, live tooling or independent
+assessments, report which parts of the review actually ran.
 
 ## Other sources
 
@@ -30,13 +38,16 @@ not every upstream workflow. Guidance does not substitute for product research.
 
 Emil's original metadata is preserved, including explicit-only tasks. Platform and
 UI-library installation remains a separate, task-specific choice.
+For `fix-layout-shift`, use its cause catalog and reproduce the scenario in Neo.
+Its CDP recorder is outside this workflow.
 
-Google DESIGN.md is installed as a specification, not a CLI. If adding its optional
-npm validator, verify the published version separately against the selected spec.
-Do not assume that the source version exists on npm or supports identical fields.
+Google DESIGN.md is installed as a specification. The separately published npm
+CLI 0.4.0 validates the earlier shared format. Check nested token groups,
+`motion` and `@path` references against the pinned specification until the
+validator supports them.
 
-Awesome Design MD contains references. Check an individual reference's format and
-provenance; inclusion does not authorize reuse of another brand or product facts.
+Awesome Design MD contains references. Check each file's format, provenance and
+license, and retain its attribution.
 
 Git fetch/archive/ls-remote are source-distribution operations. Website reading and
 browser checks use Neo. Never copy credentials, browser profiles or sensitive logs

@@ -1,5 +1,39 @@
 # Validation
 
+## UI workflow and handoff · 2026-12-14
+
+The English skill now includes the full UI process and data stress test.
+On macOS, clean and repeat installs and an upgrade from the published
+`718f555` checkout passed using all seven pinned sources from a verified
+offline cache. Both targets passed `doctor` and installed source verification.
+The upgrade preserved the previous skill, project instructions and Codex settings.
+Both installations contained the new UI process and discovery metadata.
+All ten installer tests passed. Skill Creator validated the entry skill.
+The installed Taste dealer ran with Node 24.14.1 and `--no-record` without
+creating project history.
+
+This run covered the portable package. It did not test live MCP connections,
+third-party generation or a fresh end-to-end design session.
+
+## Source and installer update: 2026-12-08
+
+- Clean installation on macOS fetched all seven pinned commits from GitHub
+  through the installer. Repeated installation reused the verified sources.
+- The exact published router from `718f555` was installed and verified before
+  updating the same temporary project using the verified source cache. The
+  update retained the previous router and source revisions, and preserved the
+  project's Codex configuration and `AGENTS.md`.
+- `doctor` and installed source resolution passed on both targets. The Emil
+  package exposes all 21 entrypoints.
+- All ten installer tests passed, including restoration after a simulated
+  router switch failure. The installed Taste dealer preserved default and
+  explicit history paths and kept the gate marker out of the project. With
+  `--no-record`, it created no project history. The installed UI/UX Pro Max
+  search returned the expected keyboard-focus guidance.
+
+These checks covered the portable package on macOS. Live MCP connections
+and Linux installation were outside this run.
+
 ## Penpot-only workflow: 2026-11-11
 
 Concepts and the design system now share Penpot. Vector assets use SVG; raster

@@ -16,6 +16,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_SKILL = ROOT / 'skills' / 'design'
+# Installed router from release 718f555, including generated installation.json.
+PREVIOUS_ROUTER_SHA256 = '2b0e57a7cb17967b3805955c6ff41df9e979e472991f0312db19d3b006701ee1'
 spec = importlib.util.spec_from_file_location('design_library', SOURCE_SKILL / 'scripts/library.py')
 lib = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lib)
@@ -105,6 +107,13 @@ def reject_symlink_parents(path):
             raise ValueError('Install paths must not traverse symlinks: ' + str(parent))
 
 
+def stage_router(destination, skill, library):
+    clean_copy(SOURCE_SKILL, destination)
+    (destination / 'installation.json').write_text(json.dumps({
+        'library': os.path.relpath(library, skill)
+    }, indent=2) + '\n')
+
+
 def install(target, entries, source_cache=None):
     target = target.resolve()
     skill = target / '.agents/skills/design'
@@ -112,17 +121,20 @@ def install(target, entries, source_cache=None):
     reject_symlink_parents(skill)
     reject_symlink_parents(library)
     target.mkdir(parents=True, exist_ok=True)
-    with install_lock(target), tempfile.TemporaryDirectory(prefix='design-install-') as tmp:
+    # Stage on the destination filesystem so verified directories can be renamed into place.
+    with install_lock(target), tempfile.TemporaryDirectory(prefix='.design-install-', dir=target) as tmp:
         stage = Path(tmp)
         staged_skill = stage / 'design'
-        clean_copy(SOURCE_SKILL, staged_skill)
-        (staged_skill / 'installation.json').write_text(json.dumps({
-            'library': os.path.relpath(library, skill)
-        }, indent=2) + '\n')
+        stage_router(staged_skill, skill, library)
+        upgrade = False
+        backups = library.parent / 'router-backups'
         if skill.exists() and not same(skill, staged_skill):
-            raise ValueError('Existing Design skill differs; preserved: ' + str(skill))
+            if not skill.is_dir() or lib.digest(skill) != PREVIOUS_ROUTER_SHA256:
+                raise ValueError('Existing Design skill differs; preserved: ' + str(skill))
+            reject_symlink_parents(backups)
+            upgrade = True
         pending = []
-        # Complete all downloads and checks before exposing a new router.
+        # Complete all downloads and checks before switching the installed router.
         for key, entry in entries.items():
             dest = library / key / entry['commit']
             reject_symlink_parents(dest)
@@ -141,10 +153,20 @@ def install(target, entries, source_cache=None):
             pending.append((staged, dest))
         for src, dest in pending:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(src, dest)
-        if not skill.exists():
+            src.rename(dest)
+        if upgrade:
+            backups.mkdir(parents=True, exist_ok=True)
+            backup = Path(tempfile.mkdtemp(prefix='design-', dir=backups)) / 'router'
+            skill.rename(backup)
+            try:
+                staged_skill.rename(skill)
+            except BaseException:
+                backup.rename(skill)
+                raise
+            print('Previous router saved: ' + str(backup))
+        elif not skill.exists():
             skill.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(staged_skill, skill)
+            staged_skill.rename(skill)
     return skill
 
 
@@ -176,10 +198,7 @@ def main():
             lib.verify(target / '.design-workflow/library' / key / entry['commit'], entry)
         with tempfile.TemporaryDirectory() as tmp:
             expected = Path(tmp) / 'design'
-            clean_copy(SOURCE_SKILL, expected)
-            (expected / 'installation.json').write_text(json.dumps({
-                'library': os.path.relpath(target / '.design-workflow/library', skill)
-            }, indent=2) + '\n')
+            stage_router(expected, skill, target / '.design-workflow/library')
             if not same(skill, expected):
                 raise ValueError('Installed router differs from this checkout')
         print('PASS: router and all seven pinned sources verified.')

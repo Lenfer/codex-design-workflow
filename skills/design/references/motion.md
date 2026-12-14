@@ -13,6 +13,10 @@ Expo animation use different skills. Performance work starts from reproduced jan
 Opportunity discovery, choreography and motion removal apply within the requested
 scope. Preserve explicit-only behavior of original skills.
 
+Use `gestures` for drag, swipe and interruptible touch interactions. Use
+`fix-layout-shift` to investigate unexpected movement after fonts, content or
+data arrive, with the browser checks described in [compatibility](compatibility.md).
+
 In code and real playback check rapid repetition, interruption, feedback latency,
 reduced motion, keyboard/pointer interactions and meaningful performance. Motion
 must preserve accessible actions and required information. A motion specialist
