@@ -1,59 +1,118 @@
 # Codex Design Workflow
 
-Turn a business brief, a voice note or a change request into editable Penpot
-screens. The `$design` skill guides you through layout decisions, builds a
-reusable UI kit and tests what happens when real data fills the screen.
-Ask for implementation when you are ready to move into code.
+![Design — A UI workflow for Codex](docs/images/design.svg)
 
-## Try it on one screen
+Take a screen from a rough idea to an editable Penpot design with `$design`.
+Try the layout in your browser before picking colors. Then change a shared
+component once and see how it holds up across screens, themes and real data.
 
-> Use $design to design a project board. Open a task on the right so I can
-> still see the queue. Show me how it works with no tasks, one task and 50
-> tasks, including long filenames. Stop at the design handoff.
+[Try an example](#try-a-project-board) · [Inside Penpot](#what-stays-editable-in-penpot) · [Skills](#which-skills-does-codex-use) · [Install](#install)
 
-If you already have a design system, Codex starts from the approved components.
-For a new product, it first works out what the user needs to do. You can
-provide references, delegate the search or combine the two.
+## Try a project board
 
-| Step | What you review |
+> Use $design to help a reviewer open a task without losing their place
+> in the queue. Keep the selected task and scroll position when they return.
+> Show me a monochrome HTML/CSS sketch first. Wait for my approval before
+> styling it in HTML/CSS. Move to Penpot only after I approve the concept.
+> Test empty, single-task and 50-task queues at desktop and phone widths.
+> Include a long filename. Stop at the editable Penpot handoff.
+
+Where should the task open? A side panel may work on a laptop. On a phone,
+a separate view needs a clear way back. Codex checks the existing navigation
+first. If several places make sense, it recommends one and asks you to choose.
+
+[![From brief to editable screens. A reviewer returns to the selected task. The sketch becomes an HTML/CSS prototype, then a Penpot component bound to a selection color.](docs/images/workflow.svg)](docs/images/workflow.svg)
+
+## What you review
+
+**1–3 · Decide how the task should work.** Codex turns the brief into a
+scenario and updates the app’s UX specification. For the board, that means
+recording how reviewers enter a task, return to the queue and recover from
+an error. Bring your own examples, ask Codex to find them or combine both.
+If the style is open, compare five to seven visual references on one board.
+
+**4–6 · Review the same screen twice in HTML/CSS.** First, try the monochrome sketch
+with realistic content. Once you approve the layout, Codex links the app’s
+UI specification to the UX flows, marks unresolved behavior as TBD and
+adds type, color and focus states to the prototype. Codex checks the prototype
+in BrowserOS Neo and waits for your approval before moving to Penpot.
+
+**7–9 · Test the queue in Penpot.** Codex builds the tokens
+and components in Penpot, then assembles the screens from instances.
+Can you still reach **New task** when the queue is full? Does a long filename
+cover the action next to it? Codex compares each case with an ordinary queue
+at every target size and repeats the checks after a fix.
+
+You can accept, reject or request changes at each review. If only the type
+needs work, the approved layout stays in place. For a small change to an
+existing system, start with the affected component.
+
+The handoff links the UX and UI specifications to editable screens, tokens,
+component variants, source artwork, test results and known limitations. Building and testing the running
+app is a separate task.
+
+## What stays editable in Penpot?
+
+Suppose the selected task is hard to spot in dark mode. Where do you change
+its color? Start with the row component in your Penpot library.
+
+| Part | Where it lives | What you can change |
+| --- | --- | --- |
+| Selection color | A semantic token such as `row.selected` | Give the same role a different color in each theme. |
+| Task row | A reusable component with state variants | Adjust the selected state without changing hover or keyboard focus. |
+| Review queue | Instances of the row on each screen | Try the new selection color with short titles, wrapped text and a full queue. |
+
+A token names a decision. A binding connects that decision to a property.
+Two rows can look identical today even if one uses `row.selected` and the
+other has a fixed fill. Change the token tomorrow and only the bound row
+follows. Codex checks those connections and flags fixed values at handoff.
+
+The same approach applies to spacing, type, radii and other shared values.
+Design starts with the project’s existing library. It keeps source artwork
+alongside the system and leaves labels, controls and layout editable.
+[See how components and reviews work in Penpot](skills/design/references/system.md).
+
+## Which skills does Codex use?
+
+You call `$design` once. Codex picks a lead for the stage and brings in a
+specialist when a specific decision calls for one. Your approved design
+system takes priority throughout.
+
+| Decision on the board | What helps and why |
 | --- | --- |
-| Brief | A short scenario, constraints and unresolved decisions |
-| References | Interaction patterns and, when style is open, five to seven visual directions on one board |
-| UX | A monochrome wireframe with realistic content, error paths and recovery |
-| Visual direction | The same layout with color, typography, density and focus states |
-| UI kit | Reusable components, labels, accessible names, tokens and states |
-| Screens | Wide and narrow layouts assembled from the kit |
-| Stress test and handoff | Matched comparisons, fixes, retests and links to editable sources |
+| Should closing a task restore the selection? | **UI/UX Pro Max** helps evaluate navigation and recovery patterns against the reviewer’s workflow. |
+| How should a busy queue read at a glance? | **Frontend Design** guides hierarchy, composition and visual emphasis. For a product website, **Taste** offers an alternative set of layout and typography rules. |
+| What breaks on a phone? | **Impeccable** helps audit the narrow layout for clipped actions, crowded controls and missing states. |
+| What if the reviewer switches tasks mid-transition? | **Emil Kowalski’s skills** guide interruptions, gestures and reduced motion. |
+| How do we explain the design to the next person? | **Google DESIGN.md** gives design decisions a written format. **Awesome Design MD** supplies examples to study when choosing a direction. |
 
-For example, the third card in a full column can cover the creation button.
-The test uses actual rows, checks the last one and compares the result with
-the ordinary screen. You can review the fix in both sizes before accepting it.
-See the [full process and test criteria](skills/design/references/ui-flow.md).
+The installer keeps the seven original sources in a separate library and
+checks their versions and file hashes. The team can review updates between
+stages without changing the rules halfway through a design.
 
-![From Penpot concepts and components to optional implementation and checks in the running app.](docs/images/workflow.svg)
+[Routing guide](skills/design/references/routing.md) · [Pinned versions](skills/design/sources.lock.json) · [Credits and licenses](THIRD_PARTY.md)
 
-The installer adds one discoverable skill and a library of pinned resources
-from seven repositories. Codex reads the relevant specialists for each task.
-It uses SVG for vector artwork and can use ImageGen for raster assets.
-Exa can help find references. Lovable and UX Pilot are optional comparison
-tools when you authorize sharing the input and have credits available.
-The installer does not set up these services, buy credits or change your model.
+**Recommended models.** Use **GPT-6.3 Astra Medium** for the brief, UX,
+references, monochrome sketch, UI specification and Penpot assembly.
+Use **GPT-6.3 Astra Max** for the visual concept and final visual review.
+The installer leaves your model settings alone.
 
-## Install with Codex
+## Install
 
-Copy [the installation prompt](prompts/INSTALL.md), or paste this into Codex:
+You need Codex, Git and Python 3.9 or later. The installer has been tested on
+macOS. Linux, Windows and WSL still need separate validation.
 
-> Set up https://github.com/Lenfer/codex-design-workflow using its prompts/INSTALL.md.
-> Read the task and plan first, inspect the installer, then install the Design
-> workflow and all pinned sources. Configure my own BrowserOS Neo connection and
-> verify it. I will set up Penpot myself. Preserve my existing skills
-> and Codex settings, and report any remaining manual setup.
+Paste this into Codex in your project or use the [full setup prompt](prompts/INSTALL.md).
 
-You need Codex, Python 3.9+ and Git. The installer uses Python's standard library.
-It has been tested on macOS. The implementation also targets Linux; separate Linux,
-Windows and WSL validation is pending.
+```text
+Set up https://github.com/Lenfer/codex-design-workflow using prompts/INSTALL.md.
+Inspect the installer and show me the plan. Install Design and its pinned
+sources for this project. Help me pair BrowserOS Neo and verify live access.
+I'll set up Penpot. Preserve my existing skills and Codex settings.
+```
 
-To run the installation yourself:
+<details>
+<summary>Install from the command line</summary>
 
 ```bash
 git clone https://github.com/Lenfer/codex-design-workflow.git
@@ -63,166 +122,47 @@ python3 -B install.py install --target /absolute/path/to/your-project
 python3 -B install.py doctor --target /absolute/path/to/your-project
 ```
 
-Use `--target` for a project or `--user` for your personal installation across
-projects. Start with project scope if you want to try the workflow first.
+Replace the target path with your project directory. For a personal
+installation across projects, replace `--target /absolute/path/to/your-project`
+with `--user` in all three commands.
 
-The installer writes the entry skill and the upstream library to separate locations:
-
-```text
-<target>/.agents/skills/design/        # discoverable router and helpers
-<target>/.design-workflow/library/     # pinned, unmodified upstream files
-```
-
-Codex discovers `design` and reads the relevant originals from the library as it
-works. The installer checks exact commits and content hashes, preserves licenses
-and reports a conflict if a different Design skill already exists. Repeating the
-installation reuses verified files. It preserves your Codex configuration and
-`AGENTS.md`.
-
-To update the previous published release (`718f555`), run the same `install`
-command from this checkout, then run `doctor`. The installer recognizes the
-previous router by its full content hash, verifies all seven new releases and
-saves the previous router under `.design-workflow/router-backups/`. It keeps
-the previously installed source revisions and stops if the router has local edits.
-
-Keep the downloaded library and the local path setting out of your project's Git history:
+The project install places the skill in `.agents/skills/design/` and
+the seven pinned sources in `.design-workflow/library/`. Keep these local
+files out of Git by adding the following entries to your project’s `.gitignore`.
 
 ```gitignore
 .design-workflow/
 .agents/skills/design/installation.json
 ```
 
-Restart Codex if it has not discovered the new skill. See the
-[official Codex skills documentation](https://developers.openai.com/codex/skills).
+The installer verifies hashes and reports conflicts. If you have local
+edits, save them before upgrading. For an offline install, pass
+`--source-cache /path/to/releases` with an `<id>/<commit>` directory for
+each pinned source.
 
-## Connect the apps
+</details>
 
-![The installer places Design and its source library on disk. You connect BrowserOS Neo and Penpot to Codex and verify live tool access.](docs/images/setup.svg)
+### Connect the apps
 
-| App | Setup |
-| --- | --- |
-| BrowserOS Neo | The install prompt guides Codex through the official install. You complete local account setup and pair Codex from Neo's MCP connection board. |
-| Penpot | Set up your instance or hosted account, then connect the intended workspace. |
+Pair BrowserOS Neo with Codex for web research and prototype checks.
+Connect Penpot to the file you intend to edit. Run a read-only check in
+each app using the [connection guide](docs/SETUP.md). The `doctor` command
+only verifies files on disk.
 
-MCP is the connection through which Codex uses an app's tools. Each recipient uses
-their own connection and signs into their own accounts. Follow
-[setup and live verification](docs/SETUP.md) for the app instructions and checks.
+<details>
+<summary>Check installed sources and available updates</summary>
 
-`doctor` verifies installed files. Test each MCP connection with a read-only tool
-call before relying on it. The package does not include optional Node/ffmpeg
-runtimes, Swift/Expo, the Impeccable engine or the Google DESIGN.md npm CLI.
-
-## Choose skills by task
-
-![Design selects Frontend Design or Taste for a new direction, UI/UX Pro Max for UX questions, Impeccable for refinement, Emil for motion and DESIGN.md resources for the system.](docs/images/routing.svg)
-
-| Source | Use it for | License |
-| --- | --- | --- |
-| [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Establish a visual direction and compose the interface. | Apache-2.0 |
-| [Taste](https://github.com/Leonxlnx/taste-skill) | Design a corporate or product website when its layout rules fit the brief. | MIT |
-| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Search for UX and stack guidance on a specific question. | MIT |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine existing UI, including responsive behavior and edge states. | Apache-2.0 |
-| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Motion, interactions and native/mobile UI, including gestures and layout-shift diagnosis. The collection includes 21 skills. | MIT |
-| [Google DESIGN.md](https://github.com/google-labs-code/design.md) | Record the design system's values and rationale in a documented format. | Apache-2.0 |
-| [Awesome Design MD](https://github.com/VoltAgent/awesome-design-md) | Browse design-system references. | MIT |
-
-Codex uses one lead skill for a stage and adds specialists for specific tasks.
-Google DESIGN.md and Awesome Design MD are reference resources. Impeccable runs
-as instructions and playbooks in this bundle; its engine and detector are not
-installed. Diagram Design is a separate skill outside this workflow.
-
-Read the [full routing](skills/design/references/routing.md),
-[stage handoffs](skills/design/references/stages.md) and
-[compatibility notes](skills/design/references/compatibility.md) for the details.
-The [source lock file](skills/design/sources.lock.json) records exact versions;
-[attribution](THIRD_PARTY.md) lists the original licenses.
-
-## How Codex keeps Penpot organized
-
-![Tokens and source assets feed reusable components and current screens. A Review stays open until the operator decides; accepted parts enter the main system and resolved material remains accessible in history.](docs/images/penpot.svg)
-
-Codex divides the chosen concept into editable parts. Tokens describe semantic
-colors, typography, spacing and dimensions. Assets keep their source files,
-derivatives, roles, scaling rules and licenses. Components reuse those foundations
-through masters, instances and independent Theme, Size and State variants. Screens
-assemble the components within a shared shell, with responsive rules and the
-states the user scenario needs. Motion has its own triggers, timing, interruption
-and reduced-motion behavior. Codex checks which values have real token bindings.
-
-This structure gives a shared change a clear home: Codex edits the master, then
-checks affected instances, themes and states. Original artwork remains reusable,
-and the code handoff includes component IDs, tokens, assets and viewport details.
-Keeping those relationships makes it easier to trace a screen back to its source
-and compare the implementation with the accepted design.
-
-Pages follow stable product areas; boards describe screens and states. A separate
-file suits an area with its own work cycle and a defined shared-component source.
-Codex reuses the project index to link the system, current screens, open proposals
-and history. A new task usually continues on an existing page.
-
-When a choice needs review, Codex creates a temporary Review with the current
-reference and a specific question. After presenting each design iteration, it asks
-whether you accept, reject or want changes, and waits for your answer. Accepted
-parts enter the main system; rejected parts leave the existing reference in place.
-For partial acceptance, Codex integrates the agreed part and keeps only the open
-question in Review. It closes resolved Reviews, updates navigation and preserves
-history with links to the current reference. Unambiguous small corrections can
-start in the main design and still need acceptance when presented.
-
-Before completing the task, Codex checks navigation, saved changes and affected
-renders. It checks dependencies before moving or deleting objects and reports
-design acceptance, code implementation and execution checks separately. Read the
-[full Penpot procedure](skills/design/references/system.md) for the working rules
-and a partial-acceptance example.
-
-## Models
-
-| Task | Suggested model and reasoning |
-| --- | --- |
-| Brief, concept, design system and complex checks | GPT-6.1 Sol, high |
-| Routine implementation | GPT-6.1 Sol, medium |
-| Icon sets, artwork and complex motion | GPT-6 Astra, medium |
-
-These are recommendations for the agent directing the task, not the image generator.
-Use models available in your environment;
-the installer leaves your model settings intact. Read the
-[model recommendations](skills/design/references/models.md) for the scope of these choices.
-
-## Check and maintain the installation
-
-For the first three commands, replace `/path/to/installed/design` with the installed
-Design skill directory. You can run those helpers from any working directory.
-The final `unittest` command tests this package: run it from the root of this
-repository checkout, where `tests/` is located.
+Run these commands from the project root for a project installation.
 
 ```bash
-python3 -B /path/to/installed/design/scripts/library.py status
-python3 -B /path/to/installed/design/scripts/library.py resolve emil
-python3 -B /path/to/installed/design/scripts/library.py check-updates
-python3 -B -m unittest discover -s tests -v
+python3 -B .agents/skills/design/scripts/library.py status
+python3 -B .agents/skills/design/scripts/library.py resolve emil
+python3 -B .agents/skills/design/scripts/library.py check-updates
 ```
 
-`status` and `resolve` verify installed content. `check-updates` compares upstream
-HEAD without replacing files. Review the source and license changes, update the
-lock file, and test a fresh target and an upgrade before adopting another version. Keep the
-selected version fixed while working on a design stage.
+The update check compares upstream revisions without replacing files.
+Keep the same versions until you finish the current design stage.
 
-For Taste palette and typography suggestions, run the dealer from your project
-directory with Node.js 22 or later on PATH:
+</details>
 
-```bash
-python3 -B /path/to/installed/design/scripts/taste_deal.py --page software --no-record
-```
-
-For offline installation, pass
-`--source-cache /path/to/releases` with the same `<id>/<commit>` layout; hash checks
-still apply. A retry reuses complete, verified releases. After an interrupted
-process, check that no installer is running before removing its stale lock.
-Preserve modified or incomplete trees if the installer reports a mismatch.
-
-To uninstall, check for local edits, then remove this package's router and library.
-The installer makes no Codex configuration changes to undo.
-
-See the [task](docs/TASK.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md),
-[validation results](docs/VALIDATION.md) and [diagram sources](docs/figures/README.md).
-First-party code and documentation use the [MIT License](LICENSE).
+[Validation results](docs/VALIDATION.md) · [Diagram source](docs/images/workflow.svg) · [MIT license](LICENSE)

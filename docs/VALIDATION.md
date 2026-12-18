@@ -1,5 +1,15 @@
 # Validation
 
+## Editable Penpot handoff · 2026-12-18
+
+All seven Git revisions matched the tracked branches during review. Six
+changed since the previous release. The selected license files were unchanged.
+A clean install and an upgrade from `b5b4814` passed `doctor` on macOS using
+the verified source cache. The upgrade kept a backup of the old skill.
+All ten installer tests passed. The isolated Taste dealer ran on Node 24
+and source verification passed after the run. These checks cover files and
+helpers. They do not exercise a live Penpot handoff.
+
 ## UI workflow and handoff · 2026-12-14
 
 The English skill now includes the full UI process and data stress test.

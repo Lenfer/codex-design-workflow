@@ -28,8 +28,9 @@ def main(arguments):
         arguments.extend(['--history', str(Path('.taste-skill/history.json').absolute())])
 
     env = os.environ.copy()
-    if env.get('TASTE_SKILL_RECENT'):
-        env['TASTE_SKILL_RECENT'] = str(Path(env['TASTE_SKILL_RECENT']).absolute())
+    # Keep the upstream release immutable, including its recent-deals file.
+    recent = env.get('TASTE_SKILL_RECENT') or '.taste-skill/recent.json'
+    env['TASTE_SKILL_RECENT'] = 'off' if recent == 'off' else str(Path(recent).absolute())
     # Taste writes its finish gate marker even when --no-record is set.
     with tempfile.TemporaryDirectory(prefix='design-taste-') as scratch:
         command = ['node', str(root / 'skills/taste-skill/scripts/start.mjs'), 'deal', *arguments]

@@ -56,8 +56,8 @@ Choosing and configuring a Penpot MCP integration is a manual step. Select one
 that supports your deployment and follow that integration's documentation; this
 bundle does not choose, install or configure it. Once its tools appear in Codex,
 read the overview and confirm the workspace and file before making changes. The
-bundle does not install a Penpot server. Concepts and the reusable system live in
-Penpot. Keep imported assets' source files and UI text and controls editable.
+bundle does not install a Penpot server. Review sketches and concepts in HTML/CSS.
+Use Penpot for the approved system and screens from stage 7 onward. Keep imported assets' source files and UI text and controls editable.
 
 ## Optional asset generation
 

@@ -72,7 +72,7 @@ an object is disposable.
 Before finishing, check navigation from the project entry point to the changed
 reference, persistence and rendering of affected states. Cover the edit and its
 dependencies; a full-file audit is unnecessary for each task. Report design
-acceptance, implementation and execution checks separately. If an accepted change
+acceptance and visual checks separately. If an accepted change
 has not reached the main system or navigation, name the remaining operation;
 the design handoff is incomplete. A concept-only assignment ends at that stage.
 
@@ -87,12 +87,10 @@ accepts the position and leaves the label open. Update the current menu master;
 check open and closed states in light and dark themes and instances on capture
 and preview screens. Close the resolved Review part. Leave the label question
 linked to the current menu, with accepted and rejected material in history.
-Report code implementation and checks according to their actual status. Reflect
-later agreed code refinements in the main design as well.
 
-## Handoff to code
+## Editable design handoff
 
 Provide current component and screen links/IDs, reference viewport and state,
 tokens, source assets and retrieval rules, responsive behavior, motion specification
-and known exceptions. Use the project's existing documents and memory. DESIGN.md
+and known exceptions. Update the project’s existing documents. DESIGN.md
 can serve as a concise map of the system.

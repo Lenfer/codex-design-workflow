@@ -1,21 +1,108 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From a screen idea to a working UI</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#20283c}
-.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:960px}
-svg text{font-family:Arial,Helvetica,sans-serif;fill:#20283c}
-svg .title{font-family:Georgia,serif;font-size:36px;letter-spacing:-.4px}
-svg .heading{font-size:22px;font-weight:600}
-svg .body{font-size:18px}svg .small{font-size:16px;fill:#566278}
-svg .tiny{font-size:14px;fill:#566278}
-svg .code{font-family:ui-monospace,monospace;font-size:16px;fill:#384da0}
-svg .line{fill:none;stroke:#566278;stroke-width:1.5}
-svg .rule{fill:none;stroke:#d6dbe5;stroke-width:1}
-svg .panel{fill:#fff;stroke:#b6bfce;stroke-width:1.2}
-svg .focal{fill:#e9ecf8;stroke:#384da0;stroke-width:1.5}
-svg .zone{fill:#fff;stroke:#c8cfdd;stroke-width:1}
-@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
-</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="workflow-title workflow-desc">
-<title id="workflow-title">From a screen idea to a working UI</title>
-<desc id="workflow-desc">Codex develops the concept and system in Penpot, then implements and checks the interface.</desc>
-<defs><marker id="workflow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#566278"/></marker></defs>
-<rect width="960" height="600" fill="#f4f5f8"/>
-<text x="40" y="68" class="title">From a screen idea to a working UI</text><text x="40" y="108" class="body">Concept and system share a Penpot workspace; source assets stay reusable.</text><path d="M216 280 H276" class="line" marker-end="url(#workflow-arrow)"/><path d="M452 280 H512" class="line" marker-end="url(#workflow-arrow)"/><path d="M688 280 H748" class="line" marker-end="url(#workflow-arrow)"/><text x="40" y="184" class="body">01  Concept</text><rect x="40" y="216" width="176" height="128" rx="6" class="panel"/><text x="40" y="388" class="heading">Penpot</text><text x="40" y="424" class="small">Layout and</text><text x="40" y="450" class="small">SVG / ImageGen assets</text><text x="276" y="184" class="body">02  System</text><rect x="276" y="216" width="176" height="128" rx="6" class="focal"/><text x="276" y="388" class="heading">Penpot</text><text x="276" y="424" class="small">Tokens, components</text><text x="276" y="450" class="small">and screen states</text><text x="512" y="184" class="body">03  Build</text><rect x="512" y="216" width="176" height="128" rx="6" class="panel"/><text x="512" y="388" class="heading">Project code</text><text x="512" y="424" class="small">Working UI</text><text x="512" y="450" class="small">and interactions</text><text x="748" y="184" class="body">04  Check</text><rect x="748" y="216" width="176" height="128" rx="6" class="panel"/><text x="748" y="388" class="heading">BrowserOS Neo</text><text x="748" y="424" class="small">Visual comparison</text><text x="748" y="450" class="small">and user scenarios</text><rect x="56" y="236" width="64" height="16" rx="3" fill="#d6dbe5"/><rect x="56" y="264" width="56" height="60" rx="3" fill="#e4e8f4"/><path d="M128 272 H196 M128 288 H188 M128 304 H172" class="rule"/><circle cx="304" cy="248" r="10" fill="#384da0" stroke="#566278" stroke-width=".8"/><circle cx="336" cy="248" r="10" fill="#20283c" stroke="#566278" stroke-width=".8"/><circle cx="368" cy="248" r="10" fill="#ffffff" stroke="#566278" stroke-width=".8"/><rect x="292" y="280" width="144" height="20" rx="4" fill="#fff" stroke="#384da0"/><rect x="292" y="312" width="88" height="16" rx="3" fill="#384da0"/><text x="528" y="248" class="code">&lt;Page&gt;</text><text x="540" y="280" class="code">&lt;Button /&gt;</text><text x="528" y="316" class="code">&lt;/Page&gt;</text><path d="M748 244 H924" class="rule"/><circle cx="764" cy="230" r="3" fill="#b6bfce"/><circle cx="776" cy="230" r="3" fill="#b6bfce"/><rect x="764" y="260" width="60" height="64" rx="3" fill="#eceff5"/><path d="M848 288 L864 304 L892 268" fill="none" stroke="#384da0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 500 H920" class="rule"/><text x="40" y="536" class="body">Codex uses the Design skill to choose specialists for these stages.</text><text x="40" y="564" class="body">For a small change, start at the stage that needs work.</text></svg></div></main></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From brief to editable screens</title><style>body{margin:0;background:#101224}.diagram-container{overflow-x:auto}svg{width:100%;min-width:800px;height:auto;display:block}</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 592" width="1120" height="592" role="img" aria-labelledby="workflow-title workflow-desc">
+  <title id="workflow-title">From brief to editable screens</title>
+  <desc id="workflow-desc">Follow one selected task through a UX flow, a monochrome sketch and color prototype in HTML/CSS, then a Penpot component linked to a selection color. Review the layout before styling and approve the concept before Penpot.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#101224"/><stop offset="1" stop-color="#21204c"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".35" y2="1">
+      <stop stop-color="#ecdfff"/><stop offset=".48" stop-color="#a59aff"/><stop offset="1" stop-color="#5c47fe"/>
+    </linearGradient>
+    <linearGradient id="ice" x2=".9" y2=".6">
+      <stop stop-color="#ddfff7"/><stop offset=".5" stop-color="#5ae8fc"/><stop offset="1" stop-color="#2c68fd"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#7564ff" stop-opacity=".33"/><stop offset="1" stop-color="#7564ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.15" fill="#aba8f6" opacity=".36"/>
+    </pattern>
+    <pattern id="lines" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 18V0H18" fill="none" stroke="#a3a5d0" stroke-opacity=".42"/>
+    </pattern>
+    <g id="handle"><rect x="-5" y="-5" width="10" height="10" fill="#171837" stroke="#ff947d" stroke-width="2"/></g>
+    <g id="arrow" fill="none" stroke="#b8b8ec" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0h43m-10-10 10 10-10 10"/>
+    </g>
+    <g id="queue" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#252243">
+      <rect width="236" height="172" rx="11" fill="#fffaf2"/>
+      <text x="17" y="32" font-size="20" font-weight="bold">Review queue</text>
+      <path d="M201 24h15m-7.5-7.5v15" stroke="#6e64ba" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="11" y="84" width="214" height="38" rx="7" fill="#6551e8"/>
+      <circle cx="31" cy="64" r="6" fill="#41b4c9"/>
+      <circle cx="31" cy="103" r="6" fill="#fffaf2"/>
+      <circle cx="31" cy="142" r="6" fill="#ff947d"/>
+      <text x="49" y="70">Cover art</text>
+      <text x="49" y="109" fill="white" font-weight="bold">App icon</text>
+      <text x="49" y="148">Release notes</text>
+      <path d="M201 98l5 5-5 5" fill="none" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1120" height="592" rx="18" fill="url(#paper)"/>
+  <ellipse cx="816" cy="269" rx="302" ry="242" fill="url(#haze)"/>
+  <path d="M24 118H1096V406H24Z" fill="url(#grid)"/>
+  <text x="50" y="82" font-family="Georgia,'Times New Roman',serif" font-size="55" letter-spacing="-1.8" fill="#fffaf2">From brief to editable screens</text>
+  <g transform="translate(859 64)">
+    <path d="M0 0C72 0 128-34 200-34" fill="none" stroke="#ff947d" stroke-width="2"/>
+    <path d="M0 0h72m56-34h72" stroke="#ff947d"/>
+    <circle cx="72" r="4" fill="#ff947d"/><circle cx="128" cy="-34" r="4" fill="#ff947d"/>
+    <use href="#handle"/><use href="#handle" x="200" y="-34"/>
+  </g>
+  <!-- A flow on graph paper, with the return path tied to the selected task. -->
+  <g transform="translate(80 167) rotate(-7 110 94)">
+    <rect x="-9" y="11" width="220" height="188" rx="9" fill="url(#iris)"/>
+    <rect width="220" height="188" rx="9" fill="#fffaf2"/>
+    <rect width="220" height="188" rx="9" fill="url(#lines)"/>
+    <g stroke="#343058" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25 26L159 27 157 118 24 117Z" fill="#fffdf9"/>
+      <path d="M39 44h51m-51 17h92m-92 41h62"/>
+      <path d="M34 71l112 1-1 20-112-1Z" fill="#c2baff" stroke="none"/>
+      <path d="M40 81h76"/>
+      <path d="M145 82Q187 82 185 126m-8-9 8 9 7-10" stroke="#5840cc"/>
+      <path d="M91 133l111 1-1 36-110-1Z" fill="#e8e2ff"/>
+      <path d="M79 151Q5 155 13 84m-7 9 7-9 7 9" stroke="#5840cc"/>
+    </g>
+    <text x="146" y="157" fill="#30235f" text-anchor="middle" font-size="17" font-family="Arial,Helvetica,sans-serif">App icon</text>
+  </g>
+  <use href="#arrow" x="339" y="259"/>
+  <!-- The sketch and the styled state share a single layout. -->
+  <g transform="translate(442 183)">
+    <rect x="-12" y="-34" width="260" height="218" rx="16" fill="#282749" stroke="#9891cd" stroke-width="1.5"/>
+    <g fill="#c3bdee"><circle cx="7" cy="-17" r="4"/><circle cx="21" cy="-17" r="4"/><circle cx="35" cy="-17" r="4"/></g>
+    <rect x="70" y="-22" width="114" height="10" rx="5" fill="#4c4973"/>
+    <use href="#queue"/>
+    <path d="M11 0H225Q236 0 236 11V78H0V11Q0 0 11 0" fill="#e4e4eb"/>
+    <rect x="17" y="16" width="132" height="17" rx="4" fill="#565667"/>
+    <path d="M201 24h15m-7.5-7.5v15" stroke="#565667" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="31" cy="60" r="6" fill="#808092"/>
+    <rect x="49" y="55" width="82" height="10" rx="3" fill="#9b9da9"/>
+    <path d="M-22 78H258" stroke="#ff947d" stroke-width="2.5"/>
+    <use href="#handle" x="-22" y="78"/><use href="#handle" x="258" y="78"/>
+  </g>
+  <use href="#arrow" x="734" y="259"/>
+  <!-- Editable instances, with the selected row connected to its color. -->
+  <g transform="translate(811 179)">
+    <rect x="30" y="-30" width="236" height="172" rx="12" fill="url(#ice)"/>
+    <rect x="15" y="-15" width="236" height="172" rx="12" fill="url(#iris)" stroke="#e3dfff"/>
+    <use href="#queue"/>
+    <path d="M8 81H228V125H8Z" fill="none" stroke="#ff947d" stroke-width="2"/>
+    <use href="#handle" x="8" y="81"/><use href="#handle" x="228" y="81"/>
+    <use href="#handle" x="8" y="125"/><use href="#handle" x="228" y="125"/>
+    <path d="M228 103C291 103 279 199 213 199" stroke="#ff947d" stroke-width="2" fill="none"/>
+    <circle cx="228" cy="103" r="4" fill="#ff947d"/>
+    <rect x="23" y="181" width="192" height="36" rx="18" fill="#191937" stroke="#817dae"/>
+    <circle cx="42" cy="199" r="10" fill="#6551e8"/>
+    <text x="61" y="205" fill="#f5f1ff" font-size="16" font-family="monospace">row.selected</text>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#fffaf2" font-weight="bold" font-size="27">
+    <text x="190" y="451">Map the flow</text>
+    <text x="560" y="451">Prototype in HTML/CSS</text>
+    <text x="930" y="451">Build in Penpot</text>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#cfcef1" font-size="21">
+    <text x="190" y="490">Open a task and return</text><text x="190" y="518">to the same row.</text>
+    <text x="560" y="490">Approve the layout, then</text><text x="560" y="518">the visual direction.</text>
+    <text x="930" y="490">Bind the selection color.</text><text x="930" y="518">Test every screen size.</text>
+  </g>
+</svg>
+</div></main></body></html>

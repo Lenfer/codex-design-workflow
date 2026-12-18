@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Design interfaces in Penpot from business requirements or change requests. Covers UX, wireframes, UI kits, screen assembly, data stress tests and handoff. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams."
+description: "Prototype interfaces in HTML/CSS and hand off editable designs in Penpot. Covers UX, wireframes, UI kits, screen assembly, data stress tests and handoff. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams and application development."
 ---
 
 # Design
@@ -13,6 +13,9 @@ is independent and excluded from this library.
 
 1. Read the latest user decisions, current designs, components, code and project
    instructions. Establish the screen's purpose, audience, platform and scope.
+   Locate the affected workflow before proposing a screen. Trace navigation,
+   related actions and data. Reuse the obvious location. If several placements
+   fit or a new entry point is needed, recommend one and wait for a choice.
    A missing DESIGN.md does not imply a blank project.
 2. Run `python3 <skill-dir>/scripts/library.py status`. This verifies every pinned
    original and returns exact paths. Read the chosen original SKILL.md, then only
@@ -26,30 +29,31 @@ is independent and excluded from this library.
 ## UI workflow
 
 Read the [UI process](references/ui-flow.md) before the first substantive UI
-response. Start with the brief and reference sources when those decisions are
-open. Keep business rules, UX behavior, visual system and screen specification
-separate. Agree on the wireframe before choosing a palette for a new direction.
-Assemble screens from UI kit instances. External generators are optional.
+response. Maintain one linked UX specification and one UI specification for
+the app. Mark unresolved behavior as TBD. Check transitions in both directions.
+For a new design, wait for layout approval before choosing the palette and
+for concept approval before opening Penpot. Start a partial revision at its
+existing source. External comparisons are optional.
 
-Run the [data stress test](references/ui-flow.md#data-stress-test) at every target
-size before screen handoff. Compare against the ordinary control and retest
-fixes. A design or preparation request alone does not authorize implementation.
-
-## Workflow
-
-| Stage | Main environment | Handoff |
+| Stages | Environment | Output |
 | --- | --- | --- |
-| Concept | Penpot | Composition, visual direction, images, references and motion character |
-| Design system | Penpot | Tokens, original assets, reusable components, states, pages, responsive rules and motion specification |
-| Screen verification and handoff | Penpot | Tested states, sizes, control, limitations and links |
-| Authorized implementation | Project code | System-based components, correct assets, behavior and working motion |
-| Verification | Native renderer; BrowserOS Neo for web | Comparison with the current reference, real scenarios, saved artifacts and remaining limits |
+| 1–3 | Project documents and research | Business brief, UX specification and references |
+| 4 | HTML/CSS | Monochrome sketch with realistic content |
+| 5 | Project documents | App-wide UI specification linked to the approved sketch |
+| 6 | HTML/CSS | Visual concept checked in BrowserOS Neo |
+| 7–8 | Penpot | Design system, component instances, states and responsive screens |
+| 9 | Penpot | Visual review, data stress tests and editable handoff |
+
+Run the [data stress test](references/ui-flow.md#data-stress-test) at every
+target size. Retest fixes against the ordinary control. Design ends at the
+accepted Penpot handoff. Building and testing an application are separate work.
+An HTML/CSS prototype does not prescribe an application stack or implementer.
 
 Read [stages](references/stages.md) for the current handoff, and
 [motion](references/motion.md) whenever animation is involved. Complete an explicitly
 requested single stage without expanding the assignment to the whole pipeline.
 
-Keep concepts and the system in Penpot. Create vector icons and artwork as SVG;
+Create vector icons and artwork as SVG;
 use ImageGen for raster illustrations and assets, following its native skill when
 available. Preserve source files and add the assets to Penpot. The selected agent
 model directs the task; image generation uses a separate tool. Do not switch models

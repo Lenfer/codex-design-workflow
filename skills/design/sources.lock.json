@@ -40,8 +40,8 @@
     "limitations": [
       "Use the isolated palette and typography dealer. The upstream finish gate, hooks and headless browser checks are outside this workflow."
     ],
-    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
-    "tree_sha256": "b5bda86c983a392e0905a2a4f1a630488a40e3c7eca97c55f2c9298281c983ca",
+    "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "tree_sha256": "ad416c38503197c4e7e958637d7b08c27f112b1154d4ef5d50decea7ffb2d3d9",
     "license": "MIT"
   },
   "uiux": {
@@ -63,8 +63,8 @@
       "Python 3 standard library"
     ],
     "limitations": [],
-    "commit": "e052565b23a83402a4653a86af27c4f9632dd8b1",
-    "tree_sha256": "71db654a8a648f596ea3e58e62ec503448be1b3b1ac4f35ab9bfb69284697fa8",
+    "commit": "0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5",
+    "tree_sha256": "1558d08a93773c008475c8efeb7bc8e37126cb5b24c922f61992bcf145df78ec",
     "license": "MIT"
   },
   "impeccable": {
@@ -88,8 +88,8 @@
     "limitations": [
       "No installer hooks, live/Apply, rendered detector or automatic subagents."
     ],
-    "commit": "9196bd73e0dd7c6b949ace432922ed1fbc1236e8",
-    "tree_sha256": "06f4153dfc35f79667ac77534c7f2253bf902e4f3438e31e7da5a56982b8df5f",
+    "commit": "e27f603ee6259fd7a7bc1429b9006a1bb3f16bca",
+    "tree_sha256": "ef109d7cc47049d4f3f8de27c814225b78b36286ddbb98f68f2ea9ba19678c93",
     "license": "Apache-2.0"
   },
   "emil": {
@@ -114,12 +114,14 @@
       "skills/fix-layout-shift/SKILL.md",
       "skills/gestures/SKILL.md",
       "skills/improve-animations/SKILL.md",
+      "skills/interrupt-ui/SKILL.md",
       "skills/learn-taste/SKILL.md",
       "skills/mobile-native/SKILL.md",
       "skills/pick-ui-library/SKILL.md",
       "skills/prototype/SKILL.md",
       "skills/remove-animations/SKILL.md",
       "skills/review-animations/SKILL.md",
+      "skills/ui-research/SKILL.md",
       "skills/write-swift/SKILL.md"
     ],
     "license_paths": [
@@ -129,8 +131,8 @@
     "kind": "skill-family",
     "dependencies": [],
     "limitations": [],
-    "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-    "tree_sha256": "a80cb7b0ad9f9f2a33e52fbdeffaa89a49307ba19fda33f73ebf0c8d8b75d073",
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "tree_sha256": "79509e0bb354da624cd2fa24e3d330beee47836267c7456b4f9280839c447d09",
     "license": "MIT"
   },
   "design-md": {
@@ -153,8 +155,8 @@
       "Specification only; optional npm CLI must be installed separately"
     ],
     "limitations": [],
-    "commit": "a99ad1464276ee11fdf0ee875db579304eeed0e5",
-    "tree_sha256": "e25b69f8208f466e7217f0fceb5cede576a2fc5a6a4b58ec4f22719f63b4e8e1",
+    "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+    "tree_sha256": "6a9f29f18578f3ad38a69211c9e9950dfe6e43154225da4e5891d088fe5c4681",
     "license": "Apache-2.0"
   },
   "awesome": {
@@ -176,8 +178,8 @@
     "limitations": [
       "Check individual references for additional terms and preserve their attribution."
     ],
-    "commit": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
-    "tree_sha256": "87e43a4f54dd4fb5c16f2f110cab9c9e5a541b5011c7a3fcd5d08aeb1d17d8f0",
+    "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+    "tree_sha256": "5234fd1e17c851af1ee88f6d4c37312b9bdda2116341866315f7c5053526fb3c",
     "license": "MIT"
   }
 }

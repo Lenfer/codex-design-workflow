@@ -1,19 +1,12 @@
-# Optional model recommendations
+# Recommended model profiles
 
-The workflow owner recommends the following model placements for this process.
-No benchmarks informed these recommendations. Choose models available in the
-recipient's Codex environment and preserve their settings unless they request a change.
-
-| Task | Suggested model label | Reasoning |
+| Task | Model | Reasoning |
 | --- | --- | --- |
-| Brief, concept and routing | GPT-6.1 Sol | High |
-| Design system and handoff | GPT-6.1 Sol | High |
-| Icon sets, artwork and complex motion | GPT-6 Astra | Medium |
-| Routine implementation | GPT-6.1 Sol | Medium |
-| Complex implementation, diagnosis and verification | GPT-6.1 Sol | High |
+| Brief, UX, references, monochrome sketch and UI specification | GPT-6.3 Astra | Medium |
+| Visual concept in HTML/CSS | GPT-6.3 Astra | Max |
+| Design system and editable screens in Penpot | GPT-6.3 Astra | Medium |
+| Final visual review | GPT-6.3 Astra | Max |
 
-These rows are suggestions for the agent directing the task. They do not select
-an image-generation model. Use SVG for vector artwork and ImageGen for raster
-assets when available, then add the source assets to Penpot. The bundle leaves
-model settings and API access unchanged. Availability depends on the recipient's
-account.
+These are recommendations. Preserve the operator’s settings. Report a model
+and reasoning level as used only when confirmed. Do not switch profiles or
+start another agent without authorization. Image generation uses a separate tool.

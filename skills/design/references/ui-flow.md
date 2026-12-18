@@ -6,6 +6,13 @@ local and test the states it can affect. In an explicitly isolated trial, use
 only the supplied product material and the owner's answers. Disclose any prior
 product context that was already visible. Respect the environment's rules.
 
+## Placement
+
+Check the accepted design, navigation, implementation and project decisions
+for related actions and data. If the location is ambiguous, present options
+and a recommendation. If no location fits, identify how to enter a new screen.
+Wait for the owner to choose in either case.
+
 ## Decisions and records
 
 Use the project's documentation conventions and documentation skill where
@@ -19,7 +26,7 @@ accept parts or the whole set. Follow the [acceptance rules](../SKILL.md#explici
 after each presentation. On rejection, clarify the reason. Revise the earliest
 affected artifact, update its dependents, check them and present them again.
 
-## 0. Intake
+## 1. Business brief
 
 Read the supplied notes, dictated brief or change request. Extract the goal,
 actors, constraints and one end-to-end scenario. Separate business rules from
@@ -33,9 +40,23 @@ you to research them, or prefers both. Wait for that choice before research,
 palette selection or drawing. Reuse an existing answer or explicit search request.
 For supplied examples, establish which traits to keep or avoid.
 
-## 1. References
+## 2. App-wide UX specification
 
-Search by action and difficult state. Use Exa when available and authorized.
+For every critical action, record its source requirement, object, initial state,
+actor, allowed and forbidden actions, outcome and verification method. Check
+for missing requirements and invented capabilities. Resolve blockers now.
+Record typical and extreme data ranges from the brief.
+
+Keep one UX specification for the app. Record shared behavior once and
+link to exceptions. For every affected state, trace all entries, exits,
+in-place actions, automatic events, back navigation and recovery. Check both
+directions against neighboring screens. Flag unreachable states, missing
+returns and dead ends. Resolve layout blockers before sketching. Mark
+other unknowns as TBD and record when they need a decision.
+
+## 3. References
+
+Search by action and difficult state. Prefer UI catalogs and available connectors.
 Inspect actual interfaces in BrowserOS Neo following the environment rules.
 Keep private data out of external queries. Report unavailable access and offer
 a permitted alternative. Search snippets alone cannot establish visual details.
@@ -48,27 +69,42 @@ interaction choices from aesthetic preferences. Recommend what to keep and
 what to omit. Wait for the owner's choice. If none fits, clarify why and
 change the search. Finalize type and color after the wireframe.
 
-## 2. UX specification and wireframe
+## 4. Monochrome sketch in HTML/CSS
 
-For every critical action, record its source requirement, object, initial state,
-actor, allowed and forbidden actions, outcome and verification method. Check
-for missing requirements and invented capabilities. Resolve blockers now.
-Record typical and extreme data ranges from the brief.
+Build a standalone sketch with realistic content. Compare alternatives on
+the same data when a meaningful choice exists. Check key paths and recovery
+in BrowserOS Neo at target sizes. Verify that the next action is apparent
+without color. Wait for approval and link the sketch to the UX specification.
 
-Trace the entire path, including failures and recovery. Build a monochrome
-Penpot draft with realistic copy. Where a meaningful choice exists, compare
-two layouts using identical data. Check that the task and next action are clear
-without color. After approval, save the UX specification with transitions,
-exceptions, labels and links to the accepted wireframes.
+## 5. App-wide UI specification
 
-## 3. Visual direction
+Maintain one UI specification for the app. For each affected screen record
+regions, content, reading order, controls, states, focus and narrow layouts.
+Link actions to UI elements and back with stable IDs or direct links. Update
+the same sections with approved tokens, variants, icons and Penpot references.
+Keep both specifications consistent as decisions change.
 
+## 6. Visual concept in HTML/CSS
+
+Create a standalone prototype and check it in BrowserOS Neo.
 Apply the chosen examples to the same accepted fragment. Compare hierarchy,
 density, typography and color. Check contrast, readability, focus and state
 cues independent of color. Ask what the viewer notices first. Record the
 selected direction and semantic token roles.
 
-## 4. Base UI kit
+After your own design, an optional comparison in Lovable or UX Pilot may help
+resolve a specific choice. Use only available credits and authorized inputs.
+Do not purchase anything. Continue without an external service if unavailable.
+If an external design is chosen, measure its grid, spacing, type and states.
+Apply the selected changes to the prototype and obtain explicit approval.
+
+## 7. Design system in Penpot
+
+Confirm the target file, page and library through Penpot MCP. If unavailable,
+report the limitation and stop dependent work. Compare a native component
+render with the accepted prototype at the same scale and with the same data.
+Check type, icons, dimensions, spacing and states. Show a clean comparison,
+mark differences separately and get agreement on deviations.
 
 Build the smallest reusable set for the scenario in Penpot. Separate raw values,
 semantic tokens, text styles and components. Define purpose, visible labels,
@@ -79,22 +115,14 @@ Look for an existing component or variant first. Explain any new one. On the
 second use of a local detail, create a shared component and replace both uses
 with instances. Document justified exceptions. Present the kit for approval.
 
-## 5. Screen specification and concept
+## 8. Assemble screens in Penpot
 
 For each region, specify its data, reading order, component variant, action,
 response and narrow layout. Verify the file and page before writing through
 Penpot MCP. Stop dependent work and report a missing connection. Assemble
 editable instances. Show wide and narrow views, labeling assumed sizes.
 
-After your own design, an optional comparison in Lovable or UX Pilot may help
-resolve a specific choice. Use only available credits and authorized inputs.
-Do not purchase anything. Continue without an external service if unavailable.
-If an external design is chosen, measure its grid, spacing, type and states.
-Rebuild the chosen details with tokens and components in Penpot. Compare native
-renders at equal size, scale and data. Show a clean pair and a separate
-highlighted comparison. Record accepted differences and repeat approval for changes.
-
-## 6. Verification and handoff
+## 9. Verification and handoff
 
 Check the actual render against the UX specification. Inspect geometry,
 clipping, labels and state coverage. Distinguish visible mockups, interactions
@@ -133,9 +161,7 @@ update and unrelated elements remain stable. Reopen and verify links, owner
 access and rendering. Report any unverified conditions.
 
 After explicit acceptance, keep editable sources and update navigation. Mark
-superseded designs as historical. Deliver the brief, separate UX and screen
+superseded designs as historical. Deliver the brief, linked UX and UI
 specifications, library version, page and board IDs, named tokens, styles,
-components, states, sizes, asset sources, checks, limitations, open questions
-and build order. Stop here for preparation-only requests. Wait for the owner's
-start signal when required. For authorized code work, follow
-[implementation and verification](stages.md#implementation).
+components, states, sizes, asset sources, checks, limitations and open
+questions. End the design task at this handoff.

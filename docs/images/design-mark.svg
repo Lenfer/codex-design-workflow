@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" width="448" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">Design — A UI workflow for Codex</title>
+  <desc id="desc">Three translucent letter D shapes fan out from a Bézier curve with editable control points.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#101224"/><stop offset="1" stop-color="#21204c"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".35" y2="1">
+      <stop stop-color="#ecdfff"/><stop offset=".42" stop-color="#a59aff"/><stop offset="1" stop-color="#5c47fe"/>
+    </linearGradient>
+    <linearGradient id="ice" x2=".9" y2=".6">
+      <stop stop-color="#ddfff7"/><stop offset=".5" stop-color="#5ae8fc"/><stop offset="1" stop-color="#2c68fd"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#9a9ade" opacity=".35"/>
+    </pattern>
+    <path id="d" fill-rule="evenodd" d="M0 0H100a120 120 0 0 1 0 240H0ZM60 60V180H100a60 60 0 0 0 0-120Z"/>
+  </defs>
+  <rect width="448" height="448" rx="80" fill="url(#paper)"/>
+  <g transform="translate(42 104)">
+    <use href="#d" x="144" fill="url(#ice)" stroke="#a3fdff"/>
+    <use href="#d" x="72" fill="url(#iris)" stroke="#e1dfff" fill-opacity=".88"/>
+    <use href="#d" fill="#fffaf2" fill-opacity=".94" stroke="white"/>
+    <path d="M0 -32V272M-32 0H166.27M220 53.73V186.27M-32 240H166.27" stroke="#ff947d" stroke-width="1.6" fill="none"/>
+    <path d="M100 0a120 120 0 0 1 0 240" stroke="#ff947d" stroke-width="2" fill="none"/>
+    <g fill="#ff947d">
+      <circle cx="166.27" r="5"/><circle cx="166.27" cy="240" r="5"/>
+      <circle cx="220" cy="53.73" r="5"/><circle cx="220" cy="186.27" r="5"/>
+    </g>
+    <path fill="#171837" stroke="#ff947d" stroke-width="2.5" d="M-6-6h12v12H-6ZM94-6h12v12H94ZM214 114h12v12h-12ZM94 234h12v12H94ZM-6 234H6v12H-6Z"/>
+  </g>
+</svg>

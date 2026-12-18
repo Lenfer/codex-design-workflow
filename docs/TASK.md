@@ -2,7 +2,7 @@
 
 Publish an English-language public repository that another person can hand to Codex to set up the same design workflow.
 
-The workflow covers business briefs, UX research, wireframes, design systems and data stress tests in Penpot, direct SVG or ImageGen asset creation, implementation, motion and browser verification. It includes the custom Design router and its seven upstream skill/resource families. Diagram Design is independent and excluded.
+The workflow covers business briefs, UX specifications, references, HTML/CSS sketches and concepts, UI specifications, motion and source assets. It ends with editable components and tested screens in Penpot. It includes the custom Design router and its seven upstream skill/resource families. Diagram Design is independent and excluded.
 
 Deliver a README, an installation prompt, a reproducible installer, original upstream references and licenses, workflow/routing documentation, model recommendations and setup guidance for the recipient's MCP connections.
 

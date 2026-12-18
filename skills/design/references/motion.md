@@ -17,7 +17,7 @@ Use `gestures` for drag, swipe and interruptible touch interactions. Use
 `fix-layout-shift` to investigate unexpected movement after fonts, content or
 data arrive, with the browser checks described in [compatibility](compatibility.md).
 
-In code and real playback check rapid repetition, interruption, feedback latency,
+In a working design prototype check rapid repetition, interruption, feedback latency,
 reduced motion, keyboard/pointer interactions and meaningful performance. Motion
 must preserve accessible actions and required information. A motion specialist
 does not redefine an approved palette or brand.

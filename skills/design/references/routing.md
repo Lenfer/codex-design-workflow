@@ -35,6 +35,12 @@ choose a new palette or redefine the brief.
 | choreograph | Coordinate motion sequences and relationships |
 | emil-design-eng | General interaction and design engineering decisions |
 | find-animation-opportunities | Identify purposeful motion when that exploration is requested |
+| ask-emil | Ask a focused question about interface design |
+| fix-layout-shift | Diagnose movement after content loads in BrowserOS Neo |
+| gestures | Specify drag, swipe and touch behavior |
+| interrupt-ui | Check what happens when a new action interrupts a transition |
+| learn-taste | Study design examples when explicitly requested |
+| ui-research | Research interaction patterns using BrowserOS Neo |
 | improve-animations | Improve existing motion |
 | mobile-native | Native mobile interaction and interface work |
 | pick-ui-library | Choose a UI library when explicitly requested |

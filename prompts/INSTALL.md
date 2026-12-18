@@ -33,8 +33,9 @@ Start with the task and plan, then implementation:
    separate results. Do not claim unavailable tools were tested. If a Codex restart
    is needed, say exactly what to verify in the next session.
 
-Use the Design router for subsequent UI work: concept and system/assets in Penpot,
-implementation and verification. Create vector assets as SVG; use ImageGen for
+Use Design for subsequent UI work. Review the HTML/CSS sketch and concept
+before building the system in Penpot. Stop at the editable handoff.
+Create vector assets as SVG. Use ImageGen for
 raster assets when available and preserve source files. Start at the stage my request needs.
 Load only relevant upstream originals and preserve the project's approved style.
 Diagram Design stays independent. Model choices are optional recommendations;

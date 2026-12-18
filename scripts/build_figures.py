@@ -52,32 +52,16 @@ def document(slug,title,desc,subtitle,body):
 
 
 def workflow():
-    slug='workflow'
-    body=''.join(arrow(f'M{x} 280 H{x+60}',slug) for x in [216,452,688])
-    rows=[(40,'01  Concept','Penpot',['Layout and','SVG / ImageGen assets']),
-          (276,'02  System','Penpot',['Tokens, components','and screen states']),
-          (512,'03  Build','Project code',['Working UI','and interactions']),
-          (748,'04  Check','BrowserOS Neo',['Visual comparison','and user scenarios'])]
-    for x,stage,tool,payload in rows:
-        body+=text(x,184,stage,'body')
-        body+=rect(x,216,176,128,'focal' if x==276 else 'panel')
-        body+=text(x,388,tool,'heading')+lines(x,424,payload)
-    # Concept: composition and an original image asset.
-    body+='<rect x="56" y="236" width="64" height="16" rx="3" fill="#d6dbe5"/><rect x="56" y="264" width="56" height="60" rx="3" fill="#e4e8f4"/><path d="M128 272 H196 M128 288 H188 M128 304 H172" class="rule"/>'
-    # System: semantic tokens plus reusable UI parts.
-    for x,c in [(304,'#384da0'),(336,'#20283c'),(368,'#ffffff')]:
-        body+=f'<circle cx="{x}" cy="248" r="10" fill="{c}" stroke="#566278" stroke-width=".8"/>'
-    body+='<rect x="292" y="280" width="144" height="20" rx="4" fill="#fff" stroke="#384da0"/><rect x="292" y="312" width="88" height="16" rx="3" fill="#384da0"/>'
-    # Code: implementation, not another design canvas.
-    body+=text(528,248,'<Page>','code')+text(540,280,'<Button />','code')+text(528,316,'</Page>','code')
-    # Browser: render and scenario verification.
-    body+='<path d="M748 244 H924" class="rule"/><circle cx="764" cy="230" r="3" fill="#b6bfce"/><circle cx="776" cy="230" r="3" fill="#b6bfce"/><rect x="764" y="260" width="60" height="64" rx="3" fill="#eceff5"/><path d="M848 288 L864 304 L892 268" fill="none" stroke="#384da0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    body+='<path d="M40 500 H920" class="rule"/>'
-    body+=lines(40,536,['Codex uses the Design skill to choose specialists for these stages.',
-                         'For a small change, start at the stage that needs work.'],'body',28)
-    document(slug,'From a screen idea to a working UI',
-             'Codex develops the concept and system in Penpot, then implements and checks the interface.',
-             'Concept and system share a Penpot workspace; source assets stay reusable.',body)
+    # Keep the hand-drawn SVG as the sole source for both previews.
+    svg = (ROOT / 'docs/images/workflow.svg').read_text()
+    (OUT / 'workflow.html').write_text(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>From brief to editable screens</title>'
+        '<style>body{margin:0;background:#101224}.diagram-container{overflow-x:auto}'
+        'svg{width:100%;min-width:800px;height:auto;display:block}</style></head>'
+        f'<body><main><div class="diagram-container">{svg}</div></main></body></html>'
+    )
 
 
 def elbow(sx,sy,cx,ex,ey):

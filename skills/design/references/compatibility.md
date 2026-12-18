@@ -42,7 +42,7 @@ For `fix-layout-shift`, use its cause catalog and reproduce the scenario in Neo.
 Its CDP recorder is outside this workflow.
 
 Google DESIGN.md is installed as a specification. The separately published npm
-CLI 0.4.0 validates the earlier shared format. Check nested token groups,
+CLI 0.5.0 is optional. Check nested token groups,
 `motion` and `@path` references against the pinned specification until the
 validator supports them.
 

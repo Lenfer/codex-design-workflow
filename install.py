@@ -16,7 +16,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_SKILL = ROOT / 'skills' / 'design'
-# Installed router from release 718f555, including generated installation.json.
+# Recognize only exact previous installations, including installation.json.
+B5B4814_ROUTER_SHA256 = '9c4614f4291c6d37b7cd22db5e320db049476d8b719f3564d611c486c356d7d7'
 PREVIOUS_ROUTER_SHA256 = '2b0e57a7cb17967b3805955c6ff41df9e979e472991f0312db19d3b006701ee1'
 spec = importlib.util.spec_from_file_location('design_library', SOURCE_SKILL / 'scripts/library.py')
 lib = importlib.util.module_from_spec(spec)
@@ -129,7 +130,7 @@ def install(target, entries, source_cache=None):
         upgrade = False
         backups = library.parent / 'router-backups'
         if skill.exists() and not same(skill, staged_skill):
-            if not skill.is_dir() or lib.digest(skill) != PREVIOUS_ROUTER_SHA256:
+            if not skill.is_dir() or lib.digest(skill) not in (PREVIOUS_ROUTER_SHA256, B5B4814_ROUTER_SHA256):
                 raise ValueError('Existing Design skill differs; preserved: ' + str(skill))
             reject_symlink_parents(backups)
             upgrade = True
