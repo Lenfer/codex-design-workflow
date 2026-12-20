@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Prototype interfaces in HTML/CSS and hand off editable designs in Penpot. Covers UX, wireframes, UI kits, screen assembly, data stress tests and handoff. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams and application development."
+description: "Prototype interfaces in HTML/CSS and hand off editable designs in Penpot. Supports Design Review of an existing app, flow or page. Covers UX, wireframes, UI kits, screen assembly, data stress tests and handoff. Routes to original specialist skills while preserving the project's style. Use for UI creation, UI fixes and Penpot work. Excludes diagrams and application development."
 ---
 
 # Design
@@ -8,6 +8,13 @@ description: "Prototype interfaces in HTML/CSS and hand off editable designs in 
 Apply this workflow when the request involves visual UI design. Start at the stage
 the task needs: a small correction does not require a new concept. Diagram Design
 is independent and excluded from this library.
+
+## Design Review
+
+When the owner asks for Design Review or wants to assess and improve an existing
+interface, follow the [Design Review workflow](references/design-review.md).
+Document the current experience, let the owner choose improvements and take each
+selected group into the earliest affected design stage.
 
 ## Start
 

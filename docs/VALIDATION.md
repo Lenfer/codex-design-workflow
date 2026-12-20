@@ -1,5 +1,13 @@
 # Validation
 
+## Design Review · 2026-12-20
+
+All ten installer tests passed on macOS. An upgrade from dev revision
+`d294ff8` preserved the previous router. A repeat install and doctor verified
+the installed English workflow and all seven pinned sources from the offline
+cache. The installed Design Review instructions matched the global skill.
+These checks cover the package and its upgrade path.
+
 ## Editable Penpot handoff · 2026-12-18
 
 All seven Git revisions matched the tracked branches during review. Six

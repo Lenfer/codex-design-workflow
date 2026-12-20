@@ -42,6 +42,8 @@ For supplied examples, establish which traits to keep or avoid.
 
 ## 2. App-wide UX specification
 
+Use the [linked UX and UI specifications](ux-ui.md) throughout the workflow.
+
 For every critical action, record its source requirement, object, initial state,
 actor, allowed and forbidden actions, outcome and verification method. Check
 for missing requirements and invented capabilities. Resolve blockers now.
@@ -74,7 +76,7 @@ change the search. Finalize type and color after the wireframe.
 Build a standalone sketch with realistic content. Compare alternatives on
 the same data when a meaningful choice exists. Check key paths and recovery
 in BrowserOS Neo at target sizes. Verify that the next action is apparent
-without color. Wait for approval and link the sketch to the UX specification.
+without color. Save the HTML/CSS source and a screenshot with its viewport size. Set rules for wrapping, revealing full values, scrolling, empty data and unavailable actions. Wait for approval and link the sketch to the UX specification.
 
 ## 5. App-wide UI specification
 
@@ -121,6 +123,12 @@ For each region, specify its data, reading order, component variant, action,
 response and narrow layout. Verify the file and page before writing through
 Penpot MCP. Stop dependent work and report a missing connection. Assemble
 editable instances. Show wide and narrow views, labeling assumed sizes.
+
+If an external comparison is requested at this stage, show your own design first.
+Follow the credit and data-sharing rules in stage 6. If the owner selects an external
+reference, transfer its measured values to editable tokens and components.
+Compare native renders side by side at the same size, scale and data. Mark differences
+separately, record accepted deviations and repeat the affected checks and acceptance.
 
 ## 9. Verification and handoff
 

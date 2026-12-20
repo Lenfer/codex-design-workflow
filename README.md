@@ -6,7 +6,23 @@ Take a screen from a rough idea to an editable Penpot design with `$design`.
 Try the layout in your browser before picking colors. Then change a shared
 component once and see how it holds up across screens, themes and real data.
 
-[Try an example](#try-a-project-board) · [Inside Penpot](#what-stays-editable-in-penpot) · [Skills](#which-skills-does-codex-use) · [Install](#install)
+[Review an existing interface](#design-review) · [Try an example](#try-a-project-board) · [Inside Penpot](#what-stays-editable-in-penpot) · [Skills](#which-skills-does-codex-use) · [Install](#install)
+
+## Design Review
+
+> Use $design for a Design Review of the request queue. How does a dispatcher
+> find the most urgent request on a phone?
+
+You can review a whole app, a flow or a single page. Codex traces the current
+experience and records it in linked UX and UI specifications. The existing
+interface is the first reference. If you supply only a screenshot, the review
+identifies visible details and flags interactions that still need checking.
+
+Choose which recommendations to pursue and in what order. For example, a change
+to queue navigation starts with the UX flow. A change to the urgency label can
+start with the existing row component. Compare each proposed design with the
+baseline at the same size and with the same data, then accept it, reject it or
+request another iteration. [Read the review workflow](skills/design/references/design-review.md).
 
 ## Try a project board
 
